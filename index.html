@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Choco!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c1e3e 0%, #1e3c72 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        /* Main container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Header decoration */
+        .header-container {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+            position: relative;
+        }
+        
+        .header-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: linear-gradient(to right, #00b4ff, #0088cc, #0066aa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .header-title::before, .header-title::after {
+            content: "🎉";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+        
+        .header-title::before {
+            left: -50px;
+        }
+        
+        .header-title::after {
+            right: -50px;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            color: #b3e0ff;
+            margin-bottom: 15px;
+        }
+        
+        .date-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            border: 2px dashed #66ccff;
+            color: #b3e0ff;
+        }
+        
+        /* Button styling */
+        .button-container {
+            position: relative;
+            margin: 30px 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .birthday-button {
+            background: linear-gradient(45deg, #0088cc, #00b4ff);
+            border: none;
+            padding: 20px 50px;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 136, 204, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-weight: bold;
+            letter-spacing: 1px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .birthday-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 136, 204, 0.6);
+        }
+        
+        .birthday-button:active {
+            transform: translateY(0);
+        }
+        
+        .birthday-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #00b4ff, #0088cc);
+            z-index: -1;
+            border-radius: 60px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .birthday-button:hover::before {
+            opacity: 1;
+        }
+        
+        .button-icon {
+            margin-right: 15px;
+            animation: bounce 2s infinite;
+        }
+        
+        /* Landing page styling (hidden by default) */
+        .landing-page {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            margin-top: 30px;
+            color: #333;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        .celebrant-section {
+            padding: 40px;
+            text-align: center;
+            background-image: url('choco.jpeg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            position: relative;
+            border-radius: 30px 30px 0 0;
+            overflow: hidden;
+        }
+        
+        /* Add overlay for better text readability */
+        .celebrant-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            z-index: 1;
+        }
+        
+        /* Ensure content stays above overlay */
+        .celebrant-image,
+        .celebrant-name,
+        .birthday-wishes,
+        .signature,
+        .wishes-section,
+        .music-controls {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .celebrant-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 10px solid #b3e0ff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+        
+        .celebrant-name {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            background: linear-gradient(to right, #0088cc, #00b4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        .birthday-wishes {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #0088cc;
+            margin-top: 20px;
+            text-align: right;
+            padding-right: 20px;
+        }
+        
+        /* Wishes Section */
+        .wishes-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(179, 224, 255, 0.2);
+            border-radius: 20px;
+            width: 100%;
+        }
+        
+        .wishes-title {
+            font-size: 1.8rem;
+            color: #0088cc;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .wishes-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .wishes-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #b3e0ff;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+        
+        .wishes-input:focus {
+            outline: none;
+            border-color: #0088cc;
+            box-shadow: 0 0 10px rgba(0, 136, 204, 0.3);
+        }
+        
+        .sender-name {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #b3e0ff;
+            border-radius: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .send-wishes-btn {
+            background: linear-gradient(45deg, #0088cc, #00b4ff);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+            display: block;
+            font-weight: bold;
+        }
+        
+        .send-wishes-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.4);
+        }
+        
+        .send-wishes-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .wishes-message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .wishes-success {
+            background-color: rgba(0, 200, 100, 0.2);
+            color: #006633;
+            border: 1px solid #00cc66;
+        }
+        
+        .wishes-error {
+            background-color: rgba(255, 100, 100, 0.2);
+            color: #990000;
+            border: 1px solid #ff6666;
+        }
+        
+        /* Music Controls */
+        .music-controls {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(179, 224, 255, 0.3);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .music-controls p {
+            font-size: 1.2rem;
+            color: #0088cc;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .music-controls button {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 10px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .music-controls button:hover {
+            background: #00a2e8;
+            transform: scale(1.05);
+        }
+        
+        .music-icon {
+            margin-right: 10px;
+        }
+        
+        /* Audio Status Indicator */
+        .audio-status {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        /* Animation for the button icon */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Animation for landing page */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Animation for celebrant image */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        /* Decorative elements */
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            z-index: -1;
+            opacity: 0.7;
+        }
+        
+        .decoration-1 { top: 10%; left: 5%; animation: float 6s infinite; }
+        .decoration-2 { top: 5%; right: 10%; animation: float 8s infinite; }
+        .decoration-3 { bottom: 15%; left: 10%; animation: float 7s infinite; }
+        .decoration-4 { bottom: 5%; right: 5%; animation: float 9s infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .celebrant-image {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .celebrant-section {
+                padding: 25px;
+            }
+            
+            .wishes-section {
+                padding: 20px;
+            }
+            
+            .header-title::before, .header-title::after {
+                font-size: 1.5rem;
+            }
+            
+            .header-title::before {
+                left: -30px;
+            }
+            
+            .header-title::after {
+                right: -30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .birthday-button {
+                padding: 18px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .header-title::before, .header-title::after {
+                display: none;
+            }
+            
+            .celebrant-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .decoration {
+                font-size: 1.5rem;
+            }
+            
+            .send-wishes-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .music-controls button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-container">
+            <h1 class="header-title">Today's Special Celebration!</h1>
+            <p class="subtitle">A wonderful day filled with joy and happiness</p>
+            <div class="date-display">
+                <i class="fas fa-calendar-alt"></i> 
+                <span id="current-date">Loading date...</span>
+            </div>
+        </div>
+        
+        <!-- Decorative elements -->
+        <div class="decoration decoration-1">🎈</div>
+        <div class="decoration decoration-2">🎁</div>
+        <div class="decoration decoration-3">✨</div>
+        <div class="decoration decoration-4">🥳</div>
+        
+        <!-- Clickable Button -->
+        <div class="button-container">
+            <button class="birthday-button" id="birthday-btn">
+                <span class="button-icon">🎂</span>
+                Click to Reveal Birthday Surprise!
+            </button>
+        </div>
+        
+        <!-- Landing Page (Initially Hidden) -->
+        <div class="landing-page" id="landing-page">
+            <div class="celebrant-section">
+                <img src="choco.jpeg" alt="Celebrant" class="celebrant-image">
+                <h2 class="celebrant-name">Happy Birthday, Choco!</h2>
+                <div class="birthday-wishes">
+                    <p>Meeting you online was one of those moments life quietly sets up, not knowing how powerful it would become. What started as a simple connection grew into a business partnership, and before I knew it, you became family. Through love, trust, consistency, and an unshakable commitment to each other's growth, we built something deeper than business, we built brotherhood.</p>
+                    <p>I'm genuinely grateful and blessed for the opportunity you gave me to grow alongside you, to learn, to evolve, and to see life from a bigger perspective. Your discipline, vision, and loyalty inspire me more than you know. Walking this journey with you has shaped me into a better version of myself, and I don't take that for granted.</p>
+                    <p>Today, I celebrate not just your birthday, but the man you are and the future we're still building together. May this new year bring you clarity, strength, abundance, and peace. I'm proud to call you my brother always.</p>
+                </div>
+                <div class="signature">With lots of love,<br>Richie_5G</div>
+                
+                <!-- Wishes Section -->
+                <div class="wishes-section">
+                    <h3 class="wishes-title">Send Your Birthday Wishes to Choco!</h3>
+                    <div class="wishes-input-container">
+                        <textarea class="wishes-input" id="wishes-input" placeholder="Type your birthday wishes for Choco here..."></textarea>
+                        <input type="text" class="sender-name" id="sender-name" placeholder="Your name (optional)">
+                    </div>
+                    <button class="send-wishes-btn" id="send-wishes-btn">
+                        <i class="fas fa-paper-plane"></i> Send Wishes to Choco
+                    </button>
+                    <div class="wishes-message" id="wishes-message"></div>
+                </div>
+                
+                <!-- Music Controls -->
+                <div class="music-controls">
+                    <p><i class="fas fa-music"></i> Birthday Music</p>
+                    <div>
+                        <button id="play-btn">
+                            <span class="music-icon">▶️</span> Play Music
+                        </button>
+                        <button id="pause-btn">
+                            <span class="music-icon">⏸️</span> Pause Music
+                        </button>
+                        <button id="volume-up">
+                            <span class="music-icon">🔊</span> Volume Up
+                        </button>
+                        
+                    </div>
+                    <div class="audio-status" id="audio-status">Click "Play Music" to start the birthday song!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio Element for Birthday Song -->
+    <audio id="birthday-song" loop>
+        <source src="happy-birthday-357371.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <script>
+        // Set today's date
+        const today = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const todayFormatted = today.toLocaleDateString('en-US', options);
+        document.getElementById('current-date').textContent = todayFormatted;
+        
+        // Get DOM elements
+        const birthdayBtn = document.getElementById('birthday-btn');
+        const landingPage = document.getElementById('landing-page');
+        const birthdaySong = document.getElementById('birthday-song');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+        const volumeUpBtn = document.getElementById('volume-up');
+        const muteBtn = document.getElementById('mute-btn');
+        const audioStatus = document.getElementById('audio-status');
+        const sendWishesBtn = document.getElementById('send-wishes-btn');
+        const wishesInput = document.getElementById('wishes-input');
+        const senderName = document.getElementById('sender-name');
+        const wishesMessage = document.getElementById('wishes-message');
+        
+        // Initialize audio settings
+        birthdaySong.volume = 1.0; // Set default volume to 50%
+        // birthdaySong.muted = false;
+        
+        // Update audio status
+        function updateAudioStatus() {
+            if (birthdaySong.paused) {
+                audioStatus.textContent = "Music is paused";
+                audioStatus.style.color = "#ff6666";
+            } else {
+                audioStatus.textContent = `Music is playing (Volume: ${Math.round(birthdaySong.volume * 100)}%)`;
+                audioStatus.style.color = "#00cc66";
+            }
+        }
+        
+        // Button click event to show landing page
+        birthdayBtn.addEventListener('click', function() {
+            // Hide the button and show landing page
+            birthdayBtn.style.display = 'none';
+            landingPage.style.display = 'block';
+            
+            // Preload the audio (this helps with autoplay)
+            birthdaySong.load();
+            
+            // Change header
+            document.querySelector('.header-title').textContent = "Happy Birthday Celebration to Choco!";
+            document.querySelector('.subtitle').textContent = "We're celebrating an amazing person today!";
+            
+            // Update audio status
+            updateAudioStatus();
+        });
+        
+        // Music control buttons
+        playBtn.addEventListener('click', function() {
+            // This is a direct user interaction, so audio should play
+            birthdaySong.play()
+                .then(() => {
+                    console.log("Birthday song started playing!");
+                    updateAudioStatus();
+                })
+                .catch(error => {
+                    console.log("Audio play error:", error);
+                    audioStatus.textContent = "Error playing music. Please click Play again.";
+                    audioStatus.style.color = "#ff9900";
+                    
+                    // Try again with user gesture
+                    setTimeout(() => {
+                        birthdaySong.play()
+                            .then(() => {
+                                updateAudioStatus();
+                            })
+                            .catch(e => {
+                                console.log("Second attempt failed:", e);
+                                audioStatus.textContent = "Cannot play audio. Check browser permissions.";
+                                audioStatus.style.color = "#ff3333";
+                            });
+                    }, 100);
+                });
+        });
+        
+        pauseBtn.addEventListener('click', function() {
+            birthdaySong.pause();
+            updateAudioStatus();
+        });
+        
+        volumeUpBtn.addEventListener('click', function() {
+            if (birthdaySong.volume < 1) {
+                birthdaySong.volume = Math.min(1, birthdaySong.volume + 0.1);
+                updateAudioStatus();
+            }
+        });
+        
+        muteBtn.addEventListener('click', function() {
+            birthdaySong.muted = !birthdaySong.muted;
+            if (birthdaySong.muted) {
+                muteBtn.innerHTML = '<span class="music-icon">🔈</span> Unmute';
+                audioStatus.textContent = "Music is muted";
+                audioStatus.style.color = "#999999";
+            } else {
+                muteBtn.innerHTML = '<span class="music-icon">🔇</span> Mute';
+                updateAudioStatus();
+            }
+        });
+        
+        // Auto-play attempt when landing page is shown
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                    if (landingPage.style.display === 'block') {
+                        // Small delay to ensure page is fully loaded
+                        setTimeout(() => {
+                            // Try to autoplay with reduced volume for better user experience
+                            birthdaySong.volume = 0.3;
+                            birthdaySong.play()
+                                .then(() => {
+                                    console.log("Autoplay successful!");
+                                    updateAudioStatus();
+                                })
+                                .catch(error => {
+                                    console.log("Autoplay blocked:", error);
+                                    // Don't show alert, just update status
+                                    audioStatus.textContent = "Click 'Play Music' to start the birthday song!";
+                                    audioStatus.style.color = "#ff9900";
+                                });
+                        }, 500);
+                    }
+                }
+            });
+        });
+        
+        // Observe the landing page for display changes
+        observer.observe(landingPage, { attributes: true });
+        
+        // Send wishes functionality
+        sendWishesBtn.addEventListener('click', function() {
+            const wishes = wishesInput.value.trim();
+            const name = senderName.value.trim() || "Anonymous";
+            
+            if (!wishes) {
+                showMessage("Please write your birthday wishes before sending!", "error");
+                return;
+            }
+            
+            // Disable button while sending
+            sendWishesBtn.disabled = true;
+            sendWishesBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
+            // Simulate sending process
+            setTimeout(() => {
+                // For demonstration, we're logging the wish
+                console.log(`New birthday wish for Choco:
+                From: ${name}
+                Wishes: ${wishes}
+                Date: ${todayFormatted}`);
+                
+                // Show success message
+                showMessage(`Your wishes have been sent to Choco! Thank you, ${name}!`, "success");
+                
+                // Clear inputs
+                wishesInput.value = "";
+                senderName.value = "";
+                
+                // Re-enable button
+                sendWishesBtn.disabled = false;
+                sendWishesBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Wishes to Choco';
+                
+                // Create a visual celebration for sending wishes
+                createWishConfetti();
+                
+            }, 1500);
+        });
+        
+        function showMessage(message, type) {
+            wishesMessage.textContent = message;
+            wishesMessage.className = "wishes-message";
+            
+            if (type === "success") {
+                wishesMessage.classList.add("wishes-success");
+            } else if (type === "error") {
+                wishesMessage.classList.add("wishes-error");
+            }
+            
+            wishesMessage.style.display = "block";
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                wishesMessage.style.display = "none";
+            }, 5000);
+        }
+        
+        // Add confetti effect on button click
+        birthdayBtn.addEventListener('click', function() {
+            createConfetti();
+        });
+        
+        // Confetti for wishes
+        function createWishConfetti() {
+            createConfetti();
+            
+            // Add some special emojis for wishes
+            setTimeout(() => {
+                const specialConfettiContainer = document.createElement('div');
+                specialConfettiContainer.style.position = 'fixed';
+                specialConfettiContainer.style.top = '0';
+                specialConfettiContainer.style.left = '0';
+                specialConfettiContainer.style.width = '100%';
+                specialConfettiContainer.style.height = '100%';
+                specialConfettiContainer.style.pointerEvents = 'none';
+                specialConfettiContainer.style.zIndex = '999';
+                document.body.appendChild(specialConfettiContainer);
+                
+                const specialEmojis = ['💙', '💌', '🎊', '🌟', '🥰', '💫', '✨', '🎈'];
+                
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = specialEmojis[Math.floor(Math.random() * specialEmojis.length)];
+                    confetti.style.position = 'absolute';
+                    confetti.style.fontSize = Math.random() * 25 + 20 + 'px';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-50px';
+                    confetti.style.opacity = Math.random() * 0.8 + 0.2;
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    specialConfettiContainer.appendChild(confetti);
+                    
+                    // Animation
+                    const animation = confetti.animate([
+                        { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                        { transform: `translate(${Math.random() * 200 - 100}px, 100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    // Remove confetti after animation
+                    animation.onfinish = () => {
+                        confetti.remove();
+                    };
+                }
+                
+                // Remove container after all confetti is gone
+                setTimeout(() => {
+                    specialConfettiContainer.remove();
+                }, 5000);
+            }, 300);
+        }
+        
+        // Simple confetti effect
+        function createConfetti() {
+            const confettiCount = 100;
+            const confettiContainer = document.createElement('div');
+            confettiContainer.style.position = 'fixed';
+            confettiContainer.style.top = '0';
+            confettiContainer.style.left = '0';
+            confettiContainer.style.width = '100%';
+            confettiContainer.style.height = '100%';
+            confettiContainer.style.pointerEvents = 'none';
+            confettiContainer.style.zIndex = '999';
+            document.body.appendChild(confettiContainer);
+            
+            const emojis = ['🎉', '🎊', '🎈', '🎁', '🥳', '✨', '🎂', '🥂'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                confetti.style.position = 'absolute';
+                confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.opacity = Math.random() * 0.7 + 0.3;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confettiContainer.appendChild(confetti);
+                
+                // Animation
+                const animation = confetti.animate([
+                    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${Math.random() * 200 - 100}px, 100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+            
+            // Remove container after all confetti is gone
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 5000);
+        }
+        
+        // Initialize audio status
+        updateAudioStatus();
+        
+    </script>
+</body>
+</html>
